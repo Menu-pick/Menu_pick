@@ -86,16 +86,17 @@
 .meal-sheet h2{font-size:18px;line-height:24px}
 .sheet-subtitle{font-size:12px;line-height:18px;color:var(--meal-muted);margin-top:6px!important}
 .restaurant-list{display:grid;gap:7px;margin-top:5px}
-.restaurant-card{height:82px;display:flex;align-items:center;padding:12px;gap:12px;position:relative;border-radius:18px}
+.restaurant-card{min-height:82px;display:flex;align-items:center;padding:12px;gap:12px;position:relative;border-radius:18px}
 .restaurant-monogram{width:54px;height:54px;flex-shrink:0;display:grid;place-items:center;border-radius:16px;background:#f3e8de;color:var(--meal-secondary);font-size:14px;font-weight:500}
 .restaurant-card:first-child .restaurant-monogram{background:#ead7c8}
-.restaurant-info{flex:1;min-width:0;height:54px;align-self:center;padding-top:0}
-.restaurant-info h3{font-size:16px;line-height:22px}
+.restaurant-info{flex:1;min-width:0;min-height:54px;align-self:center;padding-top:0}
+.restaurant-heading{line-height:22px;overflow-wrap:anywhere}
+.restaurant-info h3{display:inline;margin-right:10px;font-size:16px;line-height:22px}
 .restaurant-info p{font-size:11px;line-height:16px;color:var(--meal-muted);margin-top:7px}
 .restaurant-radio{width:24px;height:24px;border-radius:50%;border:2px solid #d6c0b1;background:var(--meal-card);color:white;padding:0;flex-shrink:0;font-size:12px;line-height:18px}
 .restaurant-radio[aria-checked=true]{background:var(--meal-brand);border-color:var(--meal-brand)}
 .restaurant-radio::before{content:'';position:absolute;inset:0;border-radius:18px}
-.map-link{position:absolute;top:12px;left:45%;height:20px;min-width:97px;text-align:center;border-radius:10px;background:#eaf8f0;color:#03c75a;line-height:20px;font-size:11px;text-decoration:none;z-index:1}
+.map-link{position:relative;display:inline-block;vertical-align:middle;height:20px;min-width:97px;text-align:center;border-radius:10px;background:#eaf8f0;color:#03c75a;line-height:20px;font-size:11px;text-decoration:none;white-space:nowrap;z-index:1}
 .restaurant-sheet .meal-button{margin-top:28px}
 .delivery-sheet{min-height:454px;padding:28px 27px max(14px,env(safe-area-inset-bottom))}
 .delivery-sheet .sheet-subtitle{margin-top:10px!important}
@@ -154,7 +155,7 @@
 .history-record h3{font-size:16px;line-height:22px}
 .history-record p{color:var(--meal-muted);margin-top:5px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-@media(max-width:380px){.vote-card{padding-left:14px;padding-right:14px;gap:10px}.vote-options{gap:8px}.slot-card p{font-size:10px}.winner-card{padding-right:16px;gap:10px}.winner-copy p{font-size:10px}.map-link{left:auto;right:46px;min-width:83px}.meal-calendar{padding-inline:12px}.history-sheet{padding-inline:24px}.calendar-selects select{width:80px}}
+@media(max-width:380px){.vote-card{padding-left:14px;padding-right:14px;gap:10px}.vote-options{gap:8px}.slot-card p{font-size:10px}.winner-card{padding-right:16px;gap:10px}.winner-copy p{font-size:10px}.map-link{min-width:83px}.meal-calendar{padding-inline:12px}.history-sheet{padding-inline:24px}.calendar-selects select{width:80px}}
 @media(prefers-reduced-motion:reduce){.is-spinning .slot-art{animation:none}}
 @media(prefers-reduced-motion:reduce){.slot-reel-track{animation:none;filter:blur(2px)}}
 /* Reduce decorative space on short viewports; keep long content in normal flow. */
