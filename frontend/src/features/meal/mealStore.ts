@@ -11,7 +11,7 @@ export type RoomOptions = { name: string; categories: string[]; mode: MealMode; 
 export type Restaurant = { id: string; name: string; monogram: string; distance: string; meters: number; menuIds: string[]; location: string; mapUrl: string; address?: string; latitude?: number; longitude?: number; distanceType?: 'WALKING' | 'STRAIGHT'; walkingMinutes?: number | null }
 export type MealRecord = {
   id: string; sessionId: string; roomId: string; date: string; menuId: string;
-  menu: string; menuImage?: string; restaurantId?: string; restaurant: string; mode: MealMode;
+  menu: string; menuImage?: string; restaurantDetails?: Restaurant; restaurantId?: string; restaurant: string; mode: MealMode;
 }
 export type RoomMeal = {
   sessionId: string; started: boolean; demo: boolean; options: RoomOptions; candidates: Menu[];
@@ -174,6 +174,7 @@ export const useMealStore = create<MealState>()(persist((set, get) => ({
     if (finalMode === 'restaurant' && !restaurant) return undefined
     const record: MealRecord = { id: crypto.randomUUID(), sessionId: room.sessionId, roomId, date: localDate(),
       menuId: winner.id, menu: winner.name, menuImage: winner.image, mode: finalMode,
+      restaurantDetails: finalMode === 'restaurant' ? restaurant : undefined,
       restaurantId: finalMode === 'restaurant' ? restaurant?.id : undefined,
       restaurant: finalMode === 'delivery' ? '배달' : restaurant!.name,
     }

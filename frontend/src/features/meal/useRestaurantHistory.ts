@@ -3,7 +3,12 @@ import apiClient from '../../api/apiClient'
 import { parseLocalDate } from './mealStore'
 import { isApiRoom } from './mealApi'
 
-export type RestaurantHistoryItem = { id: number; name: string; address: string; confirmedDate?: string }
+export type RestaurantHistoryItem = {
+  id: number; placeId: string; name: string; address: string;
+  latitude?: number; longitude?: number; distanceMeters?: number | null;
+  distanceType?: 'WALKING' | 'STRAIGHT' | null; walkingMinutes?: number | null;
+  confirmedDate?: string; confirmedAt?: string;
+}
 
 // Numeric room IDs read server history; local-only previews make no requests.
 export function useRestaurantHistory(roomId: string, month: Date, selected: string) {

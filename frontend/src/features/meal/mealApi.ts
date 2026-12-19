@@ -146,7 +146,7 @@ export async function confirmApiMeal(roomId: string, delivery: boolean): Promise
     date = data.confirmedAt.slice(0, 10)
   }
   const menu = session.confirmedMenu!
-  const record: MealRecord = { id: recordId, sessionId: String(session.mealSessionId), roomId, date, menuId: String(menu.menuId), menu: menu.name, menuImage: menu.imageUrl, mode: delivery ? 'delivery' : 'restaurant', restaurantId: restaurant?.id, restaurant: delivery ? '배달' : restaurant!.name }
+  const record: MealRecord = { id: recordId, sessionId: String(session.mealSessionId), roomId, date, menuId: String(menu.menuId), menu: menu.name, menuImage: menu.imageUrl, mode: delivery ? 'delivery' : 'restaurant', restaurantDetails: delivery ? undefined : restaurant, restaurantId: restaurant?.id, restaurant: delivery ? '배달' : restaurant!.name }
   useMealStore.setState(state => ({ records: [...state.records.filter(item => !(item.roomId === roomId && item.sessionId === record.sessionId)), record] }))
   updateRoom(roomId, { completedRecordId: record.id })
   return record
