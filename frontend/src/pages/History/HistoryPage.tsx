@@ -5,7 +5,8 @@ import Calendar from '../../features/meal/Calendar'
 import { useMealRoom } from '../../features/meal/MealUI'
 import { localDate, parseLocalDate, useMealStore } from '../../features/meal/mealStore'
 import { useRestaurantHistory } from '../../features/meal/useRestaurantHistory'
-import { isApiRoom } from '../../features/meal/mealApi'
+import { historyCards } from '../../features/meal/historyRecords'
+import HistoryRecordCard from '../../features/meal/HistoryRecordCard'
 import RoomDetailPage from '../Room/RoomDetailPage'
 
 // Figma: 13, 14
@@ -43,9 +44,14 @@ export default function HistoryPage() {
   useEffect(() => {
     if (remote.error) navigate('/error/e06', { replace: true, state: { returnTo: `/room/${roomId}/history?view=day&date=${selected}` } })
   }, [remote.error, navigate, roomId, selected])
-  const localRecords = records.filter(record => record.roomId === roomId && (!isApiRoom(roomId) || record.mode === 'delivery'))
+  const localRecords = records.filter(record => record.roomId === roomId)
+  const restaurantCatalog = useMealStore(state => state.restaurantCatalog)
+  const [selectedRecord, setSelectedRecord] = useState<{ date: string; key: string }>()
   const recordedDates = [...new Set([...remote.dates, ...localRecords.map(record => record.date)])]
   const dayRecords = localRecords.filter(record => record.date === selected)
+  const cards = historyCards(dayRecords, remote.records, restaurantCatalog)
+  const checkedKey = selectedRecord?.date === selected && cards.some(card => card.key === selectedRecord.key)
+    ? selectedRecord.key : cards.at(-1)?.key
   const chooseDate = (date: string) => {
     setParams({ view: 'day', date })
   }
@@ -54,12 +60,12 @@ export default function HistoryPage() {
     <Button className="history-dismiss" aria-label="달력 밖 배경 눌러 닫기" onClick={closeCalendar} tabIndex={-1} />
     <section ref={sheetRef} className={`history-sheet ${detail ? 'is-detail' : ''}`} aria-label="이전 식사 기록" tabIndex={-1}><Button className="history-handle" aria-label="달력 닫기" onClick={closeCalendar} />
       <Calendar month={month} selected={selected} recordedDates={recordedDates} onMonthChange={setMonth} onSelect={chooseDate} />
-      {detail && <div className="history-records"><h2>{dateLabel}</h2>{dayRecords.map(record => <article className="meal-card history-record" key={record.id}><h3>{record.menu}</h3><p>{record.restaurant}</p></article>)}
-        {remote.records.map(record => {
-          const cached = records.find(item => item.roomId === roomId && item.id === `restaurant-${record.id}`)
-          return <article className="meal-card history-record" key={`remote-${record.id}`}><h3>{cached?.menu ?? record.name}</h3><p>{cached ? record.name : record.address}</p></article>
-        })}
-        {remote.loading ? <p className="history-empty" role="status">기록을 불러오고 있어요.</p> : dayRecords.length === 0 && remote.records.length === 0 && <p className="history-empty">이 날짜에는 아직 식사 기록이 없어요.</p>}</div>}
+      {detail && <div className="history-records"><h2>{dateLabel}</h2>
+        <div className="history-record-list" role="radiogroup" aria-label="날짜별 식사 기록">
+          {cards.map(record => <HistoryRecordCard key={record.key} record={record} selected={checkedKey === record.key} onSelect={() => setSelectedRecord({ date: selected, key: record.key })} />)}
+        </div>
+        {remote.loading ? <p className="history-empty" role="status">기록을 불러오고 있어요.</p> : cards.length === 0 && <p className="history-empty">이 날짜에는 아직 식사 기록이 없어요.</p>}</div>}
+
     </section>
   </div>} />
 }
