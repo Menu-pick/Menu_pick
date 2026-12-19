@@ -23,6 +23,7 @@ export default function AppRouter() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<SplashPage />} />
+        <Route path="/share" element={<SelectionCompletePage publicShare />} />
         <Route path="/home" element={<HomePage />} />
         <Route path="/room/select" element={<RoomSelectPage />} />
         <Route path="/room/select/code" element={<RoomCodePage />} />

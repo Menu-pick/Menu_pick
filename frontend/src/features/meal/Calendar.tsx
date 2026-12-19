@@ -28,7 +28,7 @@ export default function Calendar({ month, selected, recordedDates = [], onMonthC
         const recorded = recordedDates.includes(key)
         return <Button key={key} className={`calendar-day ${selected === key ? 'is-selected' : ''} ${outside ? 'is-outside' : ''}`}
           aria-label={`${date.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })}${recorded ? ', 식사 기록 있음' : ''}`} aria-pressed={selected === key} data-has-record={recorded || undefined}
-          onClick={() => { if (outside) onMonthChange(new Date(date.getFullYear(), date.getMonth(), 1)); onSelect(key) }}>{date.getDate()}</Button>
+          onClick={() => { if (outside) onMonthChange(new Date(date.getFullYear(), date.getMonth(), 1)); onSelect(key) }}>{date.getDate()}{recorded && <img className="calendar-record-dot" src="/figma/share/record-dot.svg" alt="" />}</Button>
       })}</div></div>
   </div>
 }
